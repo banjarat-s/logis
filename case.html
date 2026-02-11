@@ -1,18 +1,17 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <head>
   <meta charset="UTF-8">
   <title>Case Studies</title>
+
   <link rel="stylesheet" href="style.css">
 
   <!-- Leaflet -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+  
   <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-
 </head>
 
-</head>
 <body>
 
 <nav>
@@ -67,37 +66,334 @@
     </ul>
   </div>
 
-  <!-- Map -->
+  <!-- Google Map เส้นทาง -->
   <div class="case-box">
     <h2>เส้นทางขนส่งระหว่างประเทศ</h2>
     <p>ตัวอย่างเส้นทางจากประเทศไทยไปสิงคโปร์</p>
 
-    <div class="map-container">
-      <iframe 
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3922.996186722636!2d100.87616531533547!3d13.088352990770315!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30e2c7c4e5bcd0ad%3A0x6dfc4a91e6d0b38!2sLaem%20Chabang%20Port!5e0!3m2!1sen!2sth!4v1700000000000"
-        width="100%" height="350"
-        style="border:0;"
-        allowfullscreen
-        loading="lazy">
-      </iframe>
-    </div>
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3922.996186722636!2d100.87616531533547!3d13.088352990770315!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30e2c7c4e5bcd0ad%3A0x6dfc4a91e6d0b38!2sLaem%20Chabang%20Port!5e0!3m2!1sen!2sth!4v1700000000000"
+      width="100%"
+      height="350"
+      style="border:0;"
+      allowfullscreen
+      loading="lazy">
+    </iframe>
   </div>
 
+  <!-- Leaflet Map จาก Excel -->
   <div class="case-box">
-
-<div class="case-box">
-  <h2>แผนที่ติดตามพัสดุ (Moving Vehicle)</h2>
+    <h2>แผนที่ติดตามพัสดุ (Moving Vehicle)</h2>
     <div id="map" style="height:400px;"></div>
   </div>
+ 
+  <div class="case-box">
+  <h2>Case Study (จาก Excel)</h2>
+  <ul id="excelData"></ul>
+</div>
+<section class="content">
 
+  <!-- ตารางสรุปรายได้ -->
+  <div class="case-box">
+    <h2>สรุปรายได้ตามประเภทบริการ</h2>
+
+    <table class="revenue-table">
+      <thead>
+        <tr>
+          <th>ประเภทบริการ</th>
+          <th>รายได้ (บาท)</th>
+          <th>สัดส่วน (%)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Delivery Service</td><td>334,339.00</td><td>54.29%</td></tr>
+        <tr><td>Furniture Assembly Service (Tier 1)</td><td>163,901.20</td><td>26.61%</td></tr>
+        <tr><td>Parcel Delivery</td><td>36,650.00</td><td>5.95%</td></tr>
+        <tr><td>Furniture Assembly Service (Tier 2)</td><td>32,110.00</td><td>5.21%</td></tr>
+        <tr><td>Picking Service</td><td>27,315.00</td><td>4.44%</td></tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <th>รวมทั้งหมด</th>
+          <th>615,865.84</th>
+          <th>100%</th>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+<div class="case-box">
+  <h2>กราฟสัดส่วนรายได้ (Pie Chart)</h2>
+  <canvas id="pieChart"></canvas>
 </div>
 
+<div class="case-box">
+  <h2>กราฟเปรียบเทียบรายได้ (Bar Chart)</h2>
+  <canvas id="barChart"></canvas>
 </div>
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const labels = [
+  "Delivery Service",
+  "Furniture Assembly (Tier 1)",
+  "Parcel Delivery",
+  "Assembly (Tier 2)",
+  "Picking Service"
+];
+
+const revenue = [334339, 163901.2, 36650, 32110, 27315];
+
+// Pie Chart
+new Chart(document.getElementById("pieChart"), {
+  type: "pie",
+  data: {
+    labels: labels,
+    datasets: [{
+      data: revenue
+    }]
+  }
+});
+
+// Bar Chart
+new Chart(document.getElementById("barChart"), {
+  type: "bar",
+  data: {
+    labels: labels,
+    datasets: [{
+      label: "รายได้ (บาท)",
+      data: revenue
+    }]
+  },
+  options: {
+    scales: {
+      y: { beginAtZero: true }
+    }
+  }
+});
+</script>
+<div class="case-box">
+  <h2>ตารางสรุปสถานะการให้บริการรายเดือน</h2>
+
+  <table class="revenue-table">
+    <thead>
+      <tr>
+        <th>เดือน</th>
+        <th>Completed</th>
+        <th>Goods Returned</th>
+        <th>Handed over</th>
+        <th>On Hold</th>
+        <th>Ready to Assign</th>
+        <th>Service Provider Contacted</th>
+        <th>Waiting for Payment</th>
+        <th>รวม</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Mar</td><td>323</td><td>20</td><td>20</td><td>-</td><td>-</td><td>27</td><td>-</td><td>385</td>
+      </tr>
+      <tr>
+        <td>Apr</td><td>3596</td><td>159</td><td>434</td><td>1</td><td>3</td><td>432</td><td>5</td><td>4398</td>
+      </tr>
+      <tr>
+        <td>May</td><td>4301</td><td>214</td><td>452</td><td>4</td><td>3</td><td>512</td><td>16</td><td>5211</td>
+      </tr>
+      <tr>
+        <td>Jun</td><td>1927</td><td>99</td><td>252</td><td>1</td><td>2</td><td>415</td><td>21</td><td>2591</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <th>รวมทั้งหมด</th>
+        <th>10147</th><th>492</th><th>1158</th><th>6</th><th>8</th><th>1386</th><th>42</th><th>12585</th>
+      </tr>
+    </tfoot>
+  </table>
+</div>
+<div class="case-box">
+  <h2>แนวโน้มสถานะการให้บริการรายเดือน</h2>
+  <div class="chart-container">
+    <canvas id="lineChart"></canvas>
+  </div>
+</div>
+
+<script>
+const months = ["Mar", "Apr", "May", "Jun"];
+
+new Chart(document.getElementById("lineChart"), {
+  type: "line",
+  data: {
+    labels: months,
+    datasets: [
+      {
+        label: "Completed",
+        data: [323, 3596, 4301, 1927],
+        tension: 0.3
+      },
+      {
+        label: "Service Provider Contacted",
+        data: [27, 432, 512, 415],
+        tension: 0.3
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    scales: {
+      y: { beginAtZero: true }
+    }
+  }
+});
+</script>
+
+<div class="case-box">
+  <h2>ตารางสรุปสถานะการชำระเงินตามสถานะบริการ</h2>
+
+  <table class="revenue-table">
+    <thead>
+      <tr>
+        <th>สถานะบริการ</th>
+        <th>Not Paid</th>
+        <th>Paid</th>
+        <th>รวม</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Completed</td><td>10,762</td><td>2,330</td><td>13,092</td></tr>
+      <tr><td>Goods Returned at Store</td><td>128</td><td>519</td><td>647</td></tr>
+      <tr><td>Handed over to Service Provider</td><td>507</td><td>903</td><td>1,410</td></tr>
+      <tr><td>On Hold</td><td>3</td><td>3</td><td>6</td></tr>
+      <tr><td>Ready to Assign</td><td>-</td><td>8</td><td>8</td></tr>
+      <tr><td>Service Provider Contacted</td><td>56</td><td>1,368</td><td>1,424</td></tr>
+      <tr><td>Waiting for Payment</td><td>62</td><td>-</td><td>62</td></tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <th>รวมทั้งหมด</th>
+        <th>11,518</th>
+        <th>5,131</th>
+        <th>16,649</th>
+      </tr>
+    </tfoot>
+  </table>
+</div>
+<div class="case-box">
+  <h2>กราฟเปรียบเทียบการชำระเงิน (Paid vs Not Paid)</h2>
+  <div class="chart-container">
+    <canvas id="paymentBarChart"></canvas>
+  </div>
+</div>
+<script>
+new Chart(document.getElementById("paymentBarChart"), {
+  type: "bar",
+  data: {
+    labels: ["Paid", "Not Paid"],
+    datasets: [{
+      label: "จำนวนรายการ",
+      data: [5131, 11518]
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    scales: {
+      y: { beginAtZero: true }
+    }
+  }
+});
+</script>
+<div class="case-box">
+  <h2>ตารางสรุปขนาดงานและมูลค่าเฉลี่ยตาม Tier</h2>
+
+  <table class="revenue-table">
+    <thead>
+      <tr>
+        <th>ระดับบริการ (Tier)</th>
+        <th>จำนวนงาน</th>
+        <th>ค่าบริการเฉลี่ย</th>
+        <th>จำนวนชิ้นเฉลี่ย</th>
+        <th>มูลค่าสินค้าเฉลี่ย</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Furniture Assembly Service (Tier 1)</td>
+        <td>2,369</td>
+        <td>69.19</td>
+        <td>6.33</td>
+        <td>466.94</td>
+      </tr>
+      <tr>
+        <td>Furniture Assembly Service (Tier 2)</td>
+        <td>422</td>
+        <td>76.09</td>
+        <td>7.65</td>
+        <td>488.92</td>
+      </tr>
+      <tr>
+        <td>Furniture Assembly Service (Tier 3)</td>
+        <td>163</td>
+        <td>96.43</td>
+        <td>8.85</td>
+        <td>526.58</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <th>รวมทั้งหมด</th>
+        <th>2,954</th>
+        <th>71.68</th>
+        <th>6.66</th>
+        <th>473.37</th>
+      </tr>
+    </tfoot>
+  </table>
+</div>
+<div class="case-box">
+  <h2>กราฟเปรียบเทียบค่าบริการเฉลี่ยตาม Tier</h2>
+  <div class="chart-container">
+    <canvas id="tierBarChart"></canvas>
+  </div>
+</div>
+<script>
+new Chart(document.getElementById("tierBarChart"), {
+  type: "bar",
+  data: {
+    labels: ["Tier 1", "Tier 2", "Tier 3"],
+    datasets: [{
+      label: "ค่าบริการเฉลี่ยต่อรายการ",
+      data: [69.19, 76.09, 96.43]
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    scales: {
+      y: { beginAtZero: true }
+    }
+  }
+});
+</script>
+
+
+</body>
+</html>
+
+</section>
+
 </section>
 
 <footer>
   <p>บัญจรัตน์ ศิลาเเก้ว 009</p>
 </footer>
+
+<!-- JS ต้องอยู่ท้าย body -->
 <script src="script.js"></script>
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 </body>
 </html>
+

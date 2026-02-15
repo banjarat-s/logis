@@ -2,6 +2,11 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
+
+ <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff2f92">
+
+
   <title>Home - AI & IoT Logistics</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -59,5 +64,11 @@
 </footer>
 
 <script src="script.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+
 </body>
 </html>
